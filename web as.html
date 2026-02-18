@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- GRDS 256 Box Model Demo -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preload" href="assets/sunflower.png" as="image" />
+    <title>Website as an ecosystem</title>
+  </head>
+
+  <body>
+    <h1 class="rain-title">Website as an ecosystem</h1>
+    <div class="rain-container" id="rain" aria-hidden="true"></div>
+
+    <div class="viewport-slider-wrap" aria-label="Flower position">
+      <label for="viewport-slider">Grow flowers</label>
+      <input type="range" id="viewport-slider" class="viewport-slider" min="0" max="100" value="0" />
+    </div>
+
+    <div class="zero-flowers" id="zero-flowers">
+      <div class="zero-flower-wrap">
+        <div class="zero-flower" aria-hidden="true">
+          <div class="zero-flower-inner"></div>
+        </div>
+      </div>
+      <div class="zero-flower-wrap">
+        <div class="zero-flower" aria-hidden="true">
+          <div class="zero-flower-inner"></div>
+        </div>
+      </div>
+      <div class="zero-flower-wrap">
+        <div class="zero-flower" aria-hidden="true">
+          <div class="zero-flower-inner"></div>
+        </div>
+      </div>
+      <div class="zero-flower-wrap">
+        <div class="zero-flower" aria-hidden="true">
+          <div class="zero-flower-inner"></div>
+        </div>
+      </div>
+      <div class="zero-flower-wrap">
+        <div class="zero-flower" aria-hidden="true">
+          <div class="zero-flower-inner"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const zeros = "0".repeat(4000);
+        const text = zeros.replace(/.{80}/g, "$&\n").trim();
+        document.querySelectorAll(".zero-flower-inner").forEach(function (el) {
+          el.textContent = text;
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var slider = document.getElementById("viewport-slider");
+        var root = document.documentElement;
+        function update() {
+          var pct = Number(slider.value) / 100;
+          root.style.setProperty("--flower-raise", pct);
+        }
+        slider.addEventListener("input", update);
+        update();
+      })();
+    </script>
+    <script>
+      const poem = `The cricket sang,
+And set the sun,
+And workmen finished, one by one,
+Their seam the day upon.
+
+The low grass loaded with the dew,
+The twilight stood as strangers do
+With hat in hand, polite and new,
+To stay as if, or go.
+
+A vastness, as a neighbor, came, 
+A wisdom without face or name,
+A peace, as hemispheres at home,
+And so the night became.`;
+
+      const words = poem.split(/\s+/).filter(Boolean);
+      const container = document.getElementById("rain");
+
+      words.forEach((word, i) => {
+        const span = document.createElement("span");
+        span.className = "word";
+        span.textContent = word;
+        // Fall in poem order: earlier words start first
+        const stagger = 0.45;
+        const jitter = 0.12;
+        span.style.setProperty("--delay", (i * stagger + Math.random() * jitter) + "s");
+        // Drift across the viewport as the poem progresses
+        const leftBase = 15 + (i % 65) * 1.2;
+        span.style.setProperty("--left", (leftBase + (Math.random() - 0.5) * 8) + "%");
+        span.style.setProperty("--duration", (5 + Math.random() * 3) + "s");
+        span.style.setProperty("--opacity", 0.6 + Math.random() * 0.35);
+        container.appendChild(span);
+      });
+
+      document.body.addEventListener("click", function (e) {
+        if (e.target.closest(".viewport-slider-wrap")) return;
+        document.body.classList.toggle("words-reversed");
+      });
+    </script>
+  </body>
+</html>
